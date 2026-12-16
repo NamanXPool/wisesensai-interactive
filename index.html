@@ -1,322 +1,454 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Haley</title>
+<title>Project H.A.L.E.Y.</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;
- background:#090909;
+ background:#080809;
  color:white;
  font-family:Arial,sans-serif;
- text-align:center;
+ min-height:100vh;
  overflow-x:hidden;
 }
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 40%,#541016 0%,transparent 55%),
+ linear-gradient(135deg,#090909,#190609 55%,#050505);
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ opacity:.15;
+ background-image:
+ linear-gradient(90deg,transparent 49%,#ff3434 50%,transparent 51%),
+ linear-gradient(transparent 49%,#ff3434 50%,transparent 51%);
+ background-size:70px 70px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+ pointer-events:none;
+}
+
 .page{
  min-height:100vh;
  display:none;
  flex-direction:column;
- justify-content:center;
  align-items:center;
- padding:25px 18px;
-}
-.page.active{display:flex}
-h1{font-size:clamp(30px,8vw,48px);color:#ff3030}
-p{font-size:18px;line-height:1.6}
-button{
- border:0;
- border-radius:12px;
- padding:15px 32px;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
- margin:10px;
- transition:.2s;
-}
-button:active{transform:scale(.94)}
-.yes{background:#ff477e;color:white}
-.no{background:#c91e26;color:white}
-.continue{background:#eee;color:#111}
-.small{color:#aaa;font-size:12px}
-
-/* Deadpool character */
-.hero{
+ justify-content:center;
+ text-align:center;
+ padding:30px 18px;
  position:relative;
- width:190px;
- height:390px;
- margin:20px auto;
- animation:enter 1s ease;
 }
-.head{
- position:absolute;
- top:0;
- left:42px;
- width:106px;
- height:115px;
- background:#d71920;
- border:5px solid #111;
- border-radius:48% 48% 43% 43%;
- z-index:4;
+
+.page.active{
+ display:flex;
+ animation:pageIn .7s ease;
 }
-.patch{
- position:absolute;
- top:23px;
- width:38px;
- height:57px;
- background:#101010;
- border-radius:50%;
- transform:rotate(13deg);
+
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
 }
-.patch.left{left:8px}
-.patch.right{right:8px;transform:rotate(-13deg)}
-.eye{
- position:absolute;
- top:42px;
- width:22px;
- height:12px;
- background:white;
- border-radius:50%;
+
+.label{
+ color:#ff5151;
+ letter-spacing:5px;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:22px;
 }
-.eye.left{left:18px}
-.eye.right{right:18px}
-.body{
- position:absolute;
- top:105px;
- left:42px;
- width:106px;
- height:145px;
- background:#c9151d;
- border:5px solid #111;
- border-radius:25px;
+
+h1{
+ font-size:clamp(32px,8vw,55px);
+ line-height:1.1;
+ text-transform:uppercase;
+ text-shadow:0 0 25px #b41420;
 }
-.belt{
- position:absolute;
- top:205px;
- left:42px;
- width:106px;
- height:15px;
- background:#151515;
- z-index:3;
+
+.subtitle{
+ color:#c5baba;
+ font-size:16px;
+ margin-top:18px;
+ line-height:1.6;
 }
-.buckle{
+
+.character{
+ height:min(48vh,430px);
+ width:min(85vw,340px);
+ position:relative;
+ margin:25px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.character img{
+ height:100%;
+ width:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 0 25px #a71924);
+}
+
+.character img.run{
+ animation:runAway 1.5s ease-in forwards;
+}
+
+.character img.angry{
+ animation:angry 0.5s ease-in-out 2;
+}
+
+@keyframes runAway{
+ 0%{transform:translateX(0) rotate(0);opacity:1}
+ 30%{transform:translateX(-15px) rotate(-8deg)}
+ 100%{transform:translate(150vw,-40px) rotate(25deg);opacity:0}
+}
+
+@keyframes angry{
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-12px) rotate(-3deg)}
+ 75%{transform:translateX(12px) rotate(3deg)}
+}
+
+/* Hand covering face */
+.hand{
  position:absolute;
- top:201px;
- left:82px;
- width:25px;
- height:24px;
- background:#d6b45c;
+ top:16%;
+ right:24%;
+ width:54px;
+ height:75px;
+ background:linear-gradient(130deg,#a91620,#ed3039,#831018);
  border:3px solid #111;
- z-index:4;
+ border-radius:45% 45% 35% 35%;
+ transform:rotate(-25deg) scale(0);
+ opacity:0;
+ z-index:3;
+ box-shadow:0 0 12px #000;
 }
-.arm{
- position:absolute;
- top:120px;
- width:35px;
- height:125px;
- background:#c9151d;
- border:5px solid #111;
- border-radius:20px;
+
+.hand.show{
+ animation:coverFace .5s ease forwards;
 }
-.arm.left{left:12px;transform:rotate(12deg)}
-.arm.right{right:12px;transform:rotate(-12deg)}
-.leg{
- position:absolute;
- top:235px;
- width:43px;
- height:140px;
- background:#c9151d;
- border:5px solid #111;
- border-radius:15px;
+
+@keyframes coverFace{
+ to{transform:rotate(-25deg) scale(1);opacity:1}
 }
-.leg.left{left:48px}
-.leg.right{right:48px}
-.boot{
- position:absolute;
- bottom:0;
- width:53px;
- height:27px;
- background:#111;
- border-radius:12px;
-}
-.boot.left{left:40px}
-.boot.right{right:40px}
+
+/* Sword */
 .sword{
  position:absolute;
- right:-10px;
- top:80px;
- width:9px;
- height:185px;
- background:linear-gradient(90deg,#aaa,#fff,#777);
- border:2px solid #222;
+ width:12px;
+ height:190px;
+ right:3%;
+ top:22%;
  border-radius:5px;
- transform:rotate(25deg) scaleY(0);
+ background:linear-gradient(90deg,#555,#fff,#aaa,#444);
+ border:2px solid #222;
  transform-origin:bottom;
+ transform:rotate(35deg) scaleY(0);
  opacity:0;
+ z-index:4;
 }
+
 .sword:after{
  content:"";
  position:absolute;
  bottom:-20px;
  left:-10px;
  width:27px;
- height:12px;
- background:#222;
+ height:15px;
  border-radius:5px;
+ background:#161616;
+ border:2px solid #777;
 }
-.draw .sword{
- animation:draw .8s ease forwards;
+
+.sword.draw{
+ animation:swordDraw .7s ease-out forwards;
 }
-.blush .patch:after{
- content:"";
- position:absolute;
- top:35px;
- width:22px;
- height:12px;
- background:#ff91a9;
- border-radius:50%;
+
+@keyframes swordDraw{
+ to{transform:rotate(35deg) scaleY(1);opacity:1}
 }
-.blush .patch.left:after{left:-8px}
-.blush .patch.right:after{right:-8px}
-.blush .eye{transform:scaleY(.6)}
-@keyframes enter{
- from{transform:translateY(100px);opacity:0}
- to{transform:translateY(0);opacity:1}
+
+.buttons{
+ display:flex;
+ gap:15px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-top:28px;
 }
-@keyframes draw{
- 0%{opacity:0;transform:rotate(25deg) scaleY(0)}
- 100%{opacity:1;transform:rotate(25deg) scaleY(1)}
+
+button{
+ padding:16px 35px;
+ min-width:125px;
+ border-radius:9px;
+ border:1px solid #ff5555;
+ background:#a40e19;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ letter-spacing:2px;
+ cursor:pointer;
+ box-shadow:0 0 18px #a20e1944;
+ transition:.2s;
 }
-@keyframes float{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-8px)}
+
+button:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 25px #ff3030;
 }
-.hero{animation:float 3s ease-in-out infinite}
+
+button:active{transform:scale(.95)}
+
+.yes{
+ background:#e4d5d5;
+ color:#171010;
+ border-color:white;
+}
+
 .dialogue{
- background:#191919;
- border:1px solid #a9232b;
- border-radius:15px;
- padding:18px;
- max-width:340px;
+ width:min(90vw,440px);
+ padding:22px;
+ background:linear-gradient(135deg,#1c1012,#090909);
+ border:1px solid #a52b32;
+ border-radius:12px;
  margin:15px auto;
- font-size:18px;
+ box-shadow:0 0 25px #a20e1922;
+ font-size:19px;
+ line-height:1.6;
+}
+
+.dialogue strong{color:#ff4a50}
+
+.small{
+ color:#888;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:22px;
+}
+
+.continue{
+ margin-top:18px;
+ background:#eee;
+ color:#111;
+ border:0;
+}
+
+.hidden{display:none!important}
+
+.footer{
+ position:absolute;
+ bottom:18px;
+ color:#555;
+ font-size:10px;
+ letter-spacing:3px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1 -->
-<section class="page active" id="page1">
- <p class="small">PROJECT H.A.L.E.Y. • CLASSIFIED</p>
- <h1>HEY, YOU!</h1>
- <p>We have a very important question for you.</p>
- <div class="hero">
-  <div class="head">
-   <div class="patch left"></div>
-   <div class="patch right"></div>
-   <div class="eye left"></div>
-   <div class="eye right"></div>
-  </div>
-  <div class="body"></div>
-  <div class="arm left"></div>
-  <div class="arm right"></div>
-  <div class="belt"></div>
-  <div class="buckle"></div>
-  <div class="leg left"></div>
-  <div class="leg right"></div>
-  <div class="boot left"></div>
-  <div class="boot right"></div>
+<!-- OPENING PAGE -->
+<section class="page active" id="home">
+
+ <div class="label">CLASSIFIED PROJECT • H-01</div>
+
+ <h1>Are you mad<br>at me?</h1>
+
+ <p class="subtitle">
+ Before you answer... think carefully.
+ </p>
+
+ <div class="character">
+  <img src="deadpool.png" alt="Deadpool">
  </div>
- <h1>Are you mad at me?</h1>
- <button class="yes" onclick="answerYes()">YES</button>
- <button class="no" onclick="answerNo()">NO</button>
+
+ <div class="buttons">
+  <button class="yes" onclick="answerYes()">YES</button>
+  <button onclick="answerNo()">NO</button>
+ </div>
+
+ <div class="footer">PROPERTY OF THE DEADPOOL DEPARTMENT</div>
 </section>
 
-<!-- PAGE 2 YES -->
-<section class="page" id="pageYes">
- <p class="small">EMERGENCY DETECTED</p>
- <div class="hero blush">
-  <div class="head">
-   <div class="patch left"></div>
-   <div class="patch right"></div>
-   <div class="eye left"></div>
-   <div class="eye right"></div>
-  </div>
-  <div class="body"></div>
-  <div class="arm left"></div>
-  <div class="arm right"></div>
-  <div class="belt"></div>
-  <div class="buckle"></div>
-  <div class="leg left"></div>
-  <div class="leg right"></div>
-  <div class="boot left"></div>
-  <div class="boot right"></div>
+
+<!-- YES PAGE -->
+<section class="page" id="yesPage">
+
+ <div class="label">UNEXPECTED RESPONSE DETECTED</div>
+
+ <h1>WAIT... WHAT?!</h1>
+
+ <div class="character" id="yesCharacter">
+
+  <img src="deadpool.png" id="yesImage" alt="Deadpool">
+
+  <div class="hand" id="hand"></div>
+
  </div>
+
  <div class="dialogue">
-  "WAIT... YOU ARE?!"
+  <strong>DEADPOOL:</strong><br>
+  "OH MY GOD... YOU'RE MAKING ME BLUSH!"
   <br><br>
-  "Okay, now I'm blushing. This is awkward."
+  "I'M OUTTA HERE!"
  </div>
- <button class="continue" onclick="nextPage(3)">CONTINUE →</button>
+
+ <button class="continue" onclick="runAway()">WATCH HIM RUN →</button>
+
+ <button class="continue hidden" id="yesContinue"
+ onclick="nextPage('nextPage')">CONTINUE →</button>
+
 </section>
 
-<!-- PAGE 3 NO -->
-<section class="page" id="pageNo">
- <p class="small">DEADPOOL HAS ENTERED THE CHAT</p>
- <div class="hero draw">
-  <div class="head">
-   <div class="patch left"></div>
-   <div class="patch right"></div>
-   <div class="eye left"></div>
-   <div class="eye right"></div>
-  </div>
-  <div class="body"></div>
-  <div class="arm left"></div>
-  <div class="arm right"></div>
-  <div class="belt"></div>
-  <div class="buckle"></div>
-  <div class="leg left"></div>
-  <div class="leg right"></div>
-  <div class="boot left"></div>
-  <div class="boot right"></div>
-  <div class="sword"></div>
+
+<!-- NO PAGE -->
+<section class="page" id="noPage">
+
+ <div class="label">WARNING • ANGER LEVEL INCREASING</div>
+
+ <h1>EXCUSE ME?!</h1>
+
+ <div class="character">
+
+  <img src="deadpool.png" id="noImage" alt="Deadpool">
+
+  <div class="sword" id="sword"></div>
+
  </div>
+
  <div class="dialogue">
+  <strong>DEADPOOL:</strong><br>
   "THAT'S NOT TRUE, SON."
   <br><br>
-  "I have my sources. And they say you're lying."
+  "I KNOW YOU'RE LYING."
  </div>
- <button class="continue" onclick="nextPage(3)">CONTINUE →</button>
+
+ <button class="continue" onclick="drawSword()">DRAW THE SWORD ⚔</button>
+
+ <button class="continue hidden" id="noContinue"
+ onclick="nextPage('nextPage')">CONTINUE →</button>
+
 </section>
 
-<!-- PAGE 4 -->
-<section class="page" id="page4">
- <p class="small">CLASSIFIED FILE • H-01</p>
+
+<!-- NEXT PAGE -->
+<section class="page" id="nextPage">
+
+ <div class="label">INVESTIGATION CONTINUES</div>
+
  <h1>ONE MORE THING...</h1>
- <p>This investigation is far from over.</p>
- <button class="continue" onclick="nextPage(5)">OPEN NEXT FILE →</button>
+
+ <p class="subtitle">
+ You have made it this far.
+ <br>
+ But the investigation is not over yet.
+ </p>
+
+ <div class="character">
+  <img src="deadpool.png" alt="Deadpool">
+ </div>
+
+ <div class="dialogue">
+  "Welcome to the most dramatic website ever created."
+ </div>
+
+ <button class="continue" onclick="nextPage('finalPage')">
+ OPEN NEXT FILE →
+ </button>
+
 </section>
 
-<!-- PAGE 5 -->
-<section class="page" id="page5">
- <h1>WELCOME, HALEY.</h1>
- <p>You have officially entered the most unnecessarily dramatic website ever created.</p>
- <div class="dialogue">"Please remain calm. The scientist is an idiot."</div>
- <button class="continue" onclick="nextPage(1)">RESTART ↻</button>
+
+<!-- FINAL PAGE -->
+<section class="page" id="finalPage">
+
+ <div class="label">FILE H-01 • ACCESS GRANTED</div>
+
+ <h1>HEY, HALEY.</h1>
+
+ <p class="subtitle">
+ This little website was made just for you.
+ </p>
+
+ <div class="dialogue">
+  "And yes, someone spent way too much time making this."
+ </div>
+
+ <p class="small">END OF FILE • MORE SECRETS COMING SOON</p>
+
+ <button class="continue" onclick="nextPage('home')">
+ RESTART ↻
+ </button>
+
 </section>
+
 
 <script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+
+function nextPage(id){
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
  window.scrollTo(0,0);
 }
-function answerYes(){showPage('pageYes')}
-function answerNo(){showPage('pageNo')}
-function nextPage(n){showPage('page'+n)}
+
+function answerYes(){
+ nextPage("yesPage");
+}
+
+function answerNo(){
+ nextPage("noPage");
+}
+
+function runAway(){
+
+ const image=document.getElementById("yesImage");
+ const hand=document.getElementById("hand");
+
+ hand.classList.add("show");
+
+ setTimeout(()=>{
+  image.classList.add("run");
+ },400);
+
+ setTimeout(()=>{
+  document.getElementById("yesContinue")
+  .classList.remove("hidden");
+ },1900);
+
+}
+
+function drawSword(){
+
+ const image=document.getElementById("noImage");
+ const sword=document.getElementById("sword");
+
+ image.classList.add("angry");
+ sword.classList.add("draw");
+
+ setTimeout(()=>{
+  document.getElementById("noContinue")
+  .classList.remove("hidden");
+ },1000);
+
+}
+
 </script>
 
 </body>
