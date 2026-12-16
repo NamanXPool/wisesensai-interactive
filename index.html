@@ -1,454 +1,331 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project H.A.L.E.Y.</title>
+<title>A Little Surprise</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#080809;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body:before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-2;
- background:
- radial-gradient(ellipse at 50% 40%,#541016 0%,transparent 55%),
- linear-gradient(135deg,#090909,#190609 55%,#050505);
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 20%, #651515 0%, transparent 55%),
+    linear-gradient(135deg, #090909, #240707, #080808);
 }
 
-body:after{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- opacity:.15;
- background-image:
- linear-gradient(90deg,transparent 49%,#ff3434 50%,transparent 51%),
- linear-gradient(transparent 49%,#ff3434 50%,transparent 51%);
- background-size:70px 70px;
- mask-image:linear-gradient(to bottom,black,transparent);
- pointer-events:none;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 45px 45px;
 }
 
-.page{
- min-height:100vh;
- display:none;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:30px 18px;
- position:relative;
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
-.page.active{
- display:flex;
- animation:pageIn .7s ease;
+.page.active {
+  display: flex;
+  animation: appear .7s ease;
 }
 
-@keyframes pageIn{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.label{
- color:#ff5151;
- letter-spacing:5px;
- font-size:11px;
- font-weight:bold;
- margin-bottom:22px;
+h1 {
+  font-size: clamp(30px, 7vw, 52px);
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #ff2424;
 }
 
-h1{
- font-size:clamp(32px,8vw,55px);
- line-height:1.1;
- text-transform:uppercase;
- text-shadow:0 0 25px #b41420;
+p {
+  color: #e4caca;
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 550px;
 }
 
-.subtitle{
- color:#c5baba;
- font-size:16px;
- margin-top:18px;
- line-height:1.6;
+.buttons {
+  display: flex;
+  gap: 18px;
+  margin-top: 28px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.character{
- height:min(48vh,430px);
- width:min(85vw,340px);
- position:relative;
- margin:25px auto;
- display:flex;
- align-items:center;
- justify-content:center;
+button {
+  border: 1px solid #ff5555;
+  background: linear-gradient(135deg, #a90000, #460000);
+  color: white;
+  padding: 14px 34px;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #9d1010;
+  transition: .25s;
 }
 
-.character img{
- height:100%;
- width:100%;
- object-fit:contain;
- filter:drop-shadow(0 0 25px #a71924);
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 28px #ff3030;
 }
 
-.character img.run{
- animation:runAway 1.5s ease-in forwards;
+.secondary {
+  background: #171717;
+  border-color: #888;
+  box-shadow: none;
 }
 
-.character img.angry{
- animation:angry 0.5s ease-in-out 2;
+.character {
+  position: relative;
+  width: min(75vw, 340px);
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto;
 }
 
-@keyframes runAway{
- 0%{transform:translateX(0) rotate(0);opacity:1}
- 30%{transform:translateX(-15px) rotate(-8deg)}
- 100%{transform:translate(150vw,-40px) rotate(25deg);opacity:0}
+.character img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(255,0,0,.35));
+  transition: .5s;
 }
 
-@keyframes angry{
- 0%,100%{transform:translateX(0)}
- 25%{transform:translateX(-12px) rotate(-3deg)}
- 75%{transform:translateX(12px) rotate(3deg)}
+.character.run img {
+  animation: runAway 1.5s forwards;
 }
 
-/* Hand covering face */
-.hand{
- position:absolute;
- top:16%;
- right:24%;
- width:54px;
- height:75px;
- background:linear-gradient(130deg,#a91620,#ed3039,#831018);
- border:3px solid #111;
- border-radius:45% 45% 35% 35%;
- transform:rotate(-25deg) scale(0);
- opacity:0;
- z-index:3;
- box-shadow:0 0 12px #000;
+@keyframes runAway {
+  0% { transform: translateX(0) rotate(0); opacity: 1; }
+  30% { transform: translateX(-12px) rotate(-5deg); }
+  100% { transform: translateX(500px) rotate(15deg); opacity: 0; }
 }
 
-.hand.show{
- animation:coverFace .5s ease forwards;
+.hand {
+  position: absolute;
+  width: 58px;
+  height: 85px;
+  top: 8%;
+  left: 53%;
+  opacity: 0;
+  transform: scale(0) rotate(-20deg);
+  background: linear-gradient(120deg, #b51c24, #4e080d);
+  border: 2px solid #ed5555;
+  border-radius: 45% 45% 35% 35%;
+  transition: .5s;
+  z-index: 2;
 }
 
-@keyframes coverFace{
- to{transform:rotate(-25deg) scale(1);opacity:1}
+.hand.show {
+  opacity: 1;
+  transform: scale(1) rotate(-20deg);
 }
 
-/* Sword */
-.sword{
- position:absolute;
- width:12px;
- height:190px;
- right:3%;
- top:22%;
- border-radius:5px;
- background:linear-gradient(90deg,#555,#fff,#aaa,#444);
- border:2px solid #222;
- transform-origin:bottom;
- transform:rotate(35deg) scaleY(0);
- opacity:0;
- z-index:4;
+.sword {
+  position: absolute;
+  width: 190px;
+  height: 9px;
+  background: linear-gradient(to bottom, #fff, #a9b4c5, #555);
+  border-radius: 8px;
+  right: -35px;
+  top: 48%;
+  opacity: 0;
+  transform: rotate(-45deg) scaleX(0);
+  transform-origin: right;
+  transition: .6s;
+  box-shadow: 0 0 12px #fff;
 }
 
-.sword:after{
- content:"";
- position:absolute;
- bottom:-20px;
- left:-10px;
- width:27px;
- height:15px;
- border-radius:5px;
- background:#161616;
- border:2px solid #777;
+.sword::after {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 17px;
+  background: #9e1111;
+  left: -20px;
+  top: -4px;
+  border-radius: 5px;
 }
 
-.sword.draw{
- animation:swordDraw .7s ease-out forwards;
+.sword.draw {
+  opacity: 1;
+  transform: rotate(-45deg) scaleX(1);
 }
 
-@keyframes swordDraw{
- to{transform:rotate(35deg) scaleY(1);opacity:1}
+.angry img {
+  animation: angry  .4s ease-in-out 2;
 }
 
-.buttons{
- display:flex;
- gap:15px;
- justify-content:center;
- flex-wrap:wrap;
- margin-top:28px;
+@keyframes angry {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px) rotate(-2deg); }
+  75% { transform: translateX(8px) rotate(2deg); }
 }
 
-button{
- padding:16px 35px;
- min-width:125px;
- border-radius:9px;
- border:1px solid #ff5555;
- background:#a40e19;
- color:white;
- font-size:16px;
- font-weight:bold;
- letter-spacing:2px;
- cursor:pointer;
- box-shadow:0 0 18px #a20e1944;
- transition:.2s;
+.small {
+  font-size: 13px;
+  color: #a88b8b;
+  margin-top: 25px;
 }
 
-button:hover{
- transform:translateY(-4px);
- box-shadow:0 0 25px #ff3030;
-}
-
-button:active{transform:scale(.95)}
-
-.yes{
- background:#e4d5d5;
- color:#171010;
- border-color:white;
-}
-
-.dialogue{
- width:min(90vw,440px);
- padding:22px;
- background:linear-gradient(135deg,#1c1012,#090909);
- border:1px solid #a52b32;
- border-radius:12px;
- margin:15px auto;
- box-shadow:0 0 25px #a20e1922;
- font-size:19px;
- line-height:1.6;
-}
-
-.dialogue strong{color:#ff4a50}
-
-.small{
- color:#888;
- font-size:11px;
- letter-spacing:3px;
- margin-top:22px;
-}
-
-.continue{
- margin-top:18px;
- background:#eee;
- color:#111;
- border:0;
-}
-
-.hidden{display:none!important}
-
-.footer{
- position:absolute;
- bottom:18px;
- color:#555;
- font-size:10px;
- letter-spacing:3px;
-}
 </style>
 </head>
 
 <body>
 
-<!-- OPENING PAGE -->
+<!-- FIRST PAGE -->
 <section class="page active" id="home">
+  <h1>Hey, You...</h1>
+  <p>I have one very important question for you.</p>
 
- <div class="label">CLASSIFIED PROJECT • H-01</div>
+  <div class="character">
+    <img src="IMG_d0c13c56-6aad-4a97-b827-de6dd542ddd3.webp"
+         alt="Deadpool">
+  </div>
 
- <h1>Are you mad<br>at me?</h1>
+  <h1>Are you mad at me?</h1>
 
- <p class="subtitle">
- Before you answer... think carefully.
- </p>
+  <div class="buttons">
+    <button onclick="answerYes()">YES</button>
+    <button onclick="answerNo()">NO</button>
+  </div>
 
- <div class="character">
-  <img src="deadpool.png" alt="Deadpool">
- </div>
-
- <div class="buttons">
-  <button class="yes" onclick="answerYes()">YES</button>
-  <button onclick="answerNo()">NO</button>
- </div>
-
- <div class="footer">PROPERTY OF THE DEADPOOL DEPARTMENT</div>
+  <div class="small">Choose wisely. I'm watching you.</div>
 </section>
 
 
 <!-- YES PAGE -->
 <section class="page" id="yesPage">
+  <h1>WAIT... WHAT?!</h1>
 
- <div class="label">UNEXPECTED RESPONSE DETECTED</div>
+  <div class="character" id="shyCharacter">
+    <img src="IMG_d0c13c56-6aad-4a97-b827-de6dd542ddd3.webp"
+         alt="Deadpool">
+    <div class="hand" id="hand"></div>
+  </div>
 
- <h1>WAIT... WHAT?!</h1>
+  <p>OH MY GOD... YOU'RE MAKING ME BLUSH!</p>
+  <p>I'M OUTTA HERE!</p>
 
- <div class="character" id="yesCharacter">
-
-  <img src="deadpool.png" id="yesImage" alt="Deadpool">
-
-  <div class="hand" id="hand"></div>
-
- </div>
-
- <div class="dialogue">
-  <strong>DEADPOOL:</strong><br>
-  "OH MY GOD... YOU'RE MAKING ME BLUSH!"
-  <br><br>
-  "I'M OUTTA HERE!"
- </div>
-
- <button class="continue" onclick="runAway()">WATCH HIM RUN →</button>
-
- <button class="continue hidden" id="yesContinue"
- onclick="nextPage('nextPage')">CONTINUE →</button>
-
+  <div class="buttons">
+    <button onclick="nextPage('nextPage')">Continue</button>
+  </div>
 </section>
 
 
 <!-- NO PAGE -->
 <section class="page" id="noPage">
+  <h1>EXCUSE ME?!</h1>
 
- <div class="label">WARNING • ANGER LEVEL INCREASING</div>
+  <div class="character" id="angryCharacter">
+    <img src="IMG_d0c13c56-6aad-4a97-b827-de6dd542ddd3.webp"
+         alt="Deadpool">
+    <div class="sword" id="sword"></div>
+  </div>
 
- <h1>EXCUSE ME?!</h1>
+  <h1>THAT'S NOT TRUE, SON!</h1>
+  <p>I KNOW YOU'RE LYING.</p>
 
- <div class="character">
-
-  <img src="deadpool.png" id="noImage" alt="Deadpool">
-
-  <div class="sword" id="sword"></div>
-
- </div>
-
- <div class="dialogue">
-  <strong>DEADPOOL:</strong><br>
-  "THAT'S NOT TRUE, SON."
-  <br><br>
-  "I KNOW YOU'RE LYING."
- </div>
-
- <button class="continue" onclick="drawSword()">DRAW THE SWORD ⚔</button>
-
- <button class="continue hidden" id="noContinue"
- onclick="nextPage('nextPage')">CONTINUE →</button>
-
+  <div class="buttons">
+    <button onclick="nextPage('nextPage')">Continue</button>
+  </div>
 </section>
 
 
 <!-- NEXT PAGE -->
 <section class="page" id="nextPage">
+  <h1>Okay, Okay...</h1>
+  <p>Now that we have settled that important matter...</p>
+  <p>There is something else I want to tell you.</p>
 
- <div class="label">INVESTIGATION CONTINUES</div>
+  <div class="character">
+    <img src="IMG_d0c13c56-6aad-4a97-b827-de6dd542ddd3"
+         alt="Deadpool">
+  </div>
 
- <h1>ONE MORE THING...</h1>
-
- <p class="subtitle">
- You have made it this far.
- <br>
- But the investigation is not over yet.
- </p>
-
- <div class="character">
-  <img src="deadpool.png" alt="Deadpool">
- </div>
-
- <div class="dialogue">
-  "Welcome to the most dramatic website ever created."
- </div>
-
- <button class="continue" onclick="nextPage('finalPage')">
- OPEN NEXT FILE →
- </button>
-
+  <div class="buttons">
+    <button onclick="nextPage('finalPage')">Tell me</button>
+  </div>
 </section>
 
 
 <!-- FINAL PAGE -->
 <section class="page" id="finalPage">
+  <h1>One Last Thing...</h1>
+  <p>This little website was made just for you.</p>
+  <p>And yes, Deadpool helped. He was very dramatic about it.</p>
 
- <div class="label">FILE H-01 • ACCESS GRANTED</div>
+  <div class="character">
+    <img src="IMG_d0c13c56-6aad-4a97-b827-de6dd542ddd3"
+         alt="Deadpool">
+  </div>
 
- <h1>HEY, HALEY.</h1>
-
- <p class="subtitle">
- This little website was made just for you.
- </p>
-
- <div class="dialogue">
-  "And yes, someone spent way too much time making this."
- </div>
-
- <p class="small">END OF FILE • MORE SECRETS COMING SOON</p>
-
- <button class="continue" onclick="nextPage('home')">
- RESTART ↻
- </button>
-
+  <h1>THE END...?</h1>
+  <p class="small">Or maybe there's more coming...</p>
 </section>
 
 
 <script>
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-function nextPage(id){
-
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
- });
-
- document.getElementById(id).classList.add("active");
-
- window.scrollTo(0,0);
+  document.getElementById(id).classList.add("active");
 }
 
-function answerYes(){
- nextPage("yesPage");
+function answerYes() {
+  showPage("yesPage");
+
+  setTimeout(() => {
+    document.getElementById("hand").classList.add("show");
+  }, 400);
+
+  setTimeout(() => {
+    document.getElementById("shyCharacter").classList.add("run");
+  }, 1500);
 }
 
-function answerNo(){
- nextPage("noPage");
+function answerNo() {
+  showPage("noPage");
+
+  setTimeout(() => {
+    document.getElementById("angryCharacter").classList.add("angry");
+    document.getElementById("sword").classList.add("draw");
+  }, 400);
 }
 
-function runAway(){
-
- const image=document.getElementById("yesImage");
- const hand=document.getElementById("hand");
-
- hand.classList.add("show");
-
- setTimeout(()=>{
-  image.classList.add("run");
- },400);
-
- setTimeout(()=>{
-  document.getElementById("yesContinue")
-  .classList.remove("hidden");
- },1900);
-
+function nextPage(id) {
+  showPage(id);
 }
-
-function drawSword(){
-
- const image=document.getElementById("noImage");
- const sword=document.getElementById("sword");
-
- image.classList.add("angry");
- sword.classList.add("draw");
-
- setTimeout(()=>{
-  document.getElementById("noContinue")
-  .classList.remove("hidden");
- },1000);
-
-}
-
 </script>
 
 </body>
